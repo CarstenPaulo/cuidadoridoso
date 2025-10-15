@@ -1,0 +1,188 @@
+<style>
+    body {
+        box-sizing: border-box;
+    }
+
+    .navbar-transition {
+        transition: all 0.3s ease;
+    }
+
+    .mobile-menu {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .mobile-menu.open {
+        transform: translateX(0);
+    }
+
+    /* Hamburger icon base */
+    .hamburger span {
+        height: 3px;
+        background-color: #1f2937;
+        /* gray-800 */
+        border-radius: 2px;
+        display: block;
+        transition: all 0.3s ease;
+    }
+
+    .hamburger {
+        width: 28px;
+        height: 24px;
+        justify-content: center;
+    }
+
+    /* Hamburger to X */
+    .hamburger.open span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .hamburger.open span:nth-child(2) {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    .hamburger.open span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+    }
+</style>
+
+<body class=" min-h-full text-dark ">
+    <header class="text-dark shadow-lg  top-0 z-50 navbar-transition">
+        <div class="container mx-auto px-6 py-4 relative z-50">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-heart text-3xl" style="color:  #764ba2;"></i>
+                        <a href="{% url 'website:index' %}" class="href" style="text-decoration: none;">
+                            <h1 class="text-2xl font-bold" style="color:  #764ba2;">CuidaMunicipio</h1>
+
+                        </a>
+                    </div>
+
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="{% url 'website:index' %}"
+                        class="text-gray-700 font-medium transition-colors duration-200 relative group">
+                        Início
+                        <span
+                            class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-200 "></span>
+                    </a>
+                    <a href="{% url 'website:sobre' %}"
+                        class="text-gray-700 font-medium transition-colors duration-200 relative group">
+                        Sobre
+                        <span
+                            class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-200 "></span>
+                    </a>
+                    <a href="{% url 'website:lista_cuidadores' %}"
+                        class="text-gray-700  font-medium transition-colors duration-200 relative group">
+                        Cuidadores
+                        <span
+                            class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-200 "></span>
+                    </a>
+                    <a href="{% url 'website:cursos' %}"
+                        class="text-gray-700  font-medium transition-colors duration-200 relative group">
+                        Cursos
+                        <span
+                            class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-200 "></span>
+                    </a>
+                    <!-- <a href=""
+                        class="text-gray-700  font-medium transition-colors duration-200 relative group">
+                        Planos
+                        <span
+                            class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-200 "></span>
+                    </a> -->
+                    <!-- <a href=""
+                        class="text-gray-700  font-medium transition-colors duration-200 relative group">
+                        Loja
+                        <span
+                            class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-200 "></span>
+                    </a> -->
+                    <a href="{% url 'website:contato' %}"
+                        class="text-gray-700  font-medium transition-colors duration-200 relative group">
+                        Contato
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-200"></span>
+                    </a>
+                </nav>
+
+                <!-- CTA & Mobile Menu Button -->
+                <div class="flex items-center space-x-4">
+                    <a href="{% url 'contas:login' %}" class="href">
+                        <button
+                            class="hidden md:block bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-2 rounded-lg font-medium hover:from-blue-600 hover:to-purple-700 transition-all duration-200 transform hover:scale-105 shadow-md">
+                            Logar
+                        </button>
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn"
+                        class="md:hidden flex items-center space-x-2 p-2 z-50 relative bg-purple-700 bg-opacity-70 rounded-md border-2 border-green-900">
+                        <span class="text-white font-bold text-medium">MENU</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu"
+            class="md:hidden mobile-menu fixed top-0 left-0 w-full h-full bg-white z-40 backdrop-blur-lg bg-opacity-95">
+            <div class="flex flex-col items-center justify-center h-full space-y-8">
+                <a href="{% url 'website:index' %}"
+                    class="text-2xl text-gray-700 hover:text-blue-600 font-medium transition-colors duration-200">
+                    Início
+                </a>
+                <a href="{% url 'website:sobre' %}"
+                    class="text-2xl text-gray-700 hover:text-blue-600 font-medium transition-colors duration-200">
+                    Sobre
+                </a>
+                <a href="{% url 'website:lista_cuidadores' %}"
+                    class="text-2xl text-gray-700 hover:text-blue-600 font-medium transition-colors duration-200">
+                    Cuidadores
+                </a>
+                <a href="{% url 'website:cursos' %}"
+                    class="text-2xl text-gray-700 hover:text-blue-600 font-medium transition-colors duration-200">
+                    Cursos
+                </a>
+                <a href="{% url 'website:contato' %}"
+                    class="text-2xl text-gray-700 hover:text-blue-600 font-medium transition-colors duration-200">
+                    Contato
+                </a>
+                <a href="{% url 'contas:login' %}" class="href">
+                <button
+                    class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-8 py-3 rounded-lg font-medium hover:from-blue-600 hover:to-purple-700 transition-all duration-200 transform hover:scale-105 shadow-md">
+                    Logar
+                </button>
+                </a>
+            </div>
+        </div>
+        <script>
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuBtn.addEventListener('click', function () {
+                mobileMenu.classList.toggle('open');
+                mobileMenuBtn.classList.toggle('open');
+            });
+
+            // Close mobile menu when clicking on links
+            const mobileLinks = mobileMenu.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', function () {
+                    mobileMenu.classList.remove('open');
+                    mobileMenuBtn.classList.remove('open');
+                });
+            });
+
+            // Close mobile menu when clicking outside
+            mobileMenu.addEventListener('click', function (e) {
+                if (e.target === mobileMenu) {
+                    mobileMenu.classList.remove('open');
+                    mobileMenuBtn.classList.remove('open');
+                }
+            });
+        </script>
+    </header>
+</body>

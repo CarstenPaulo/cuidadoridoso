@@ -1,0 +1,252 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="#">🧓 Painel do Cuidador</a>
+        <a class="btn btn-outline-light ms-2" href="{% url 'contas:logout' %}">Sair</a>
+
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<!-- Conteúdo principal -->
+<div class="container mt-4">
+    <!-- Blocos de Acesso -->
+    <div class="row text-center">
+        <div class="col-md-3 mb-3">
+            <a href="{% url 'idosos:perfil' %}" class="text-decoration-none">
+                <div class="card bg-primary text-white shadow-lg p-4 h-100 card-hover">
+                    <h5><i class="bi bi-person-lines-fill"></i> Perfil</h5>
+                    <p class="small">Suas informações pessoais</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <a href="{% url 'idosos:agendamento' %}" class="text-decoration-none">
+                <div class="card bg-success text-white shadow-lg p-4 h-100 card-hover">
+                    <h5><i class="bi bi-calendar-check"></i> Agendamentos</h5>
+                    <p class="small">Ver e gerenciar agendamentos</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <a href="{% url 'idosos:meus_pagamentos' %}" class="text-decoration-none">
+                <div class="card bg-warning text-dark shadow-lg p-4 h-100 card-hover">
+                    <h5><i class="bi bi-cash-coin"></i> Meus Pagamentos</h5>
+                    <p class="small">Controle de seus Meus Pagamentos</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <a href="{% url 'idosos:historico' %}" class="text-decoration-none">
+                <div class="card bg-info text-white shadow-lg p-4 h-100 card-hover">
+                    <h5><i class="bi bi-clock-history"></i> Históricos</h5>
+                    <p class="small">Atividades e atendimentos anteriores</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- {% if not user.is_verified %}
+    <br>
+    <div class="alert alert-warning text-center" role="alert" style="border-radius: 10px;">
+        <strong>⚠ Perfil em verificação:</strong> Seu perfil foi enviado e está aguardando confirmação da equipe.
+    </div>
+    {% endif %} -->
+
+    <body class=" min-h-full bg-gray-300">
+        <!-- Main Profile Section -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="bg-white rounded-3xl profile-shadow overflow-hidden">
+                <div class="grid lg:grid-cols-2 gap-0">
+                    <!-- Left Side - Image -->
+                    <div
+                        class="bg-gradient-to-br from-purple-100 to-blue-100 p-8 lg:p-12 flex items-center justify-center animate-slideInLeft">
+                        <div class="text-center">
+                            <div>
+                                {% if user.idoso.foto_perfil %}
+                                <img src="{{ user.idoso.foto_perfil.url }}" alt="Foto de perfil"
+                                    class="rounded-circle mb-3"
+                                    style="width: 400px; height: 400px; object-fit: cover; border: 2px solid #007bff;">
+                                {% else %}
+                                <img src="{% static 'img/user_img.png' %}" alt="Foto de perfil"
+                                    class="rounded-circle mb-3"
+                                    style="width: 400px; height: 400px; object-fit: cover; border: 2px solid #007bff;">
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Side - Information -->
+                    <div class="p-8 lg:p-12 animate-slideInRight">
+                        <!-- Basic Info -->
+                        <div class="mb-8">
+                            {% if user.idoso %}
+
+                            <h2 class="text-4xl font-bold text-gray-900 mb-2"> {{ user.idoso.nome_completo }}</h2>
+                            {% endif %}
+
+                        </div>
+
+                        <!-- Contact Info -->
+                        <div class="mb-8">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-4">Contato</h3>
+                            <div class="space-y-3">
+                                <div class="flex items-center">
+                                    <svg class="w-5 h-5 text-purple-600 mr-3" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                    </svg>
+                                    <span class="text-gray-700">{{ user.idoso.email }}</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <svg class="w-5 h-5 text-purple-600 mr-3" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                    </svg>
+                                    <span class="text-gray-700">{{ user.idoso.telefone }}</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <svg class="w-5 h-5 text-purple-600 mr-3" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                    <span class="text-gray-700">{{ user.idoso.cidade }},{{ user.idoso.estado }}</span>
+                                </div>
+                                <div class="mt-6">
+                                    <h4 class="text-2xl font-bold text-gray-900 mb-2">Observações</h4>
+                                    {{user.idoso.observacoes_saude}}
+                                    <br><br>
+                                </div>
+
+                                <div class="mt-6">
+                                    <h4 class="text-2xl font-bold text-gray-900 mb-4">Contato de emergência</h4>
+
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                                        <!-- Contato 1 -->
+                                        <div class="bg-white p-4 rounded-2xl shadow">
+                                            <h5 class="font-semibold text-lg text-gray-800 mb-2">Contato 1</h5>
+                                            <p><strong>Nome:</strong> {{ user.idoso.nome_emergencia_1 }}</p>
+                                            <p><strong>Telefone:</strong> {{ user.idoso.telefone_emergencia_1 }}</p>
+                                            <p><strong>Parentesco:</strong> {{ user.idoso.tipo_parentesco_1 }}</p>
+                                        </div>
+
+                                        <!-- Contato 2 -->
+                                        <div class="bg-white p-4 rounded-2xl shadow">
+                                            <h5 class="font-semibold text-lg text-gray-800 mb-2">Contato 2</h5>
+                                            <p><strong>Nome:</strong> {{ user.idoso.nome_emergencia_2 }}</p>
+                                            <p><strong>Telefone:</strong> {{ user.idoso.telefone_emergencia_2 }}</p>
+                                            <p><strong>Parentesco:</strong> {{ user.idoso.tipo_parentesco_2 }}</p>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Achievements Section -->
+            <div class="mt-12 grid md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-2xl p-6 text-center profile-shadow">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" stroke-width="1.5"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 2a10 10 0 0110 10c0 5.523-4.477 10-10 10S2 17.523 2 12a10 10 0 0110-10zm0 0v10m0 0l3-3m-3 3l-3-3" />
+                            </svg>
+                        </div>
+
+                    </div>
+                    <h4 class="text-2xl font-bold text-gray-900 mb-2">Medicamentos</h4>
+                    {{user.idoso.medicamentos}}
+
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 text-center profile-shadow">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" stroke-width="1.5"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9 3h6a2 2 0 012 2v1H7V5a2 2 0 012-2zM7 8h10v10a2 2 0 01-2 2H9a2 2 0 01-2-2V8z" />
+                        </svg>
+                    </div>
+
+                    <h4 class="text-2xl font-bold text-gray-900 mb-2">Alergias</h4>
+                    {{user.idoso.alergias}}
+
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 text-center profile-shadow">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z" />
+                        </svg>
+                    </div>
+                    <h4 class="text-2xl font-bold text-gray-900 mb-2">Saúde</h4>
+                    <p class="text-gray-600">
+                        {% if user.idoso.alzheimer %}
+                    <div>Alzheimer</div>
+                    {% endif %}
+
+                    {% if user.idoso.diabetes %}
+                    <div>Diabetes</div>
+                    {% endif %}
+
+                    {% if user.idoso.dificuldade_locomocao %}
+                    <div> Dificuldade de Locomoção</div>
+                    {% endif %}
+
+                    {% if user.idoso.hipertensao %}
+                    <div>Hipertensao</div>
+                    {% endif %}
+
+                    {% if user.idoso.parkinson %}
+                    <div>Parkinson</div>
+                    {% endif %}
+
+                    {% if user.idoso.demencia %}
+                    <div>Demencia</div>
+                    {% endif %}
+
+                    {% if user.idoso.doenca_cardiaca %}
+                    <div>Doença Cardiaca </div>
+                    {% endif %}
+
+                    {% if user.idoso.incontinencia_urinaria %}
+                    <div>Incontinencia Urinaria </div>
+                    {% endif %}
+
+                    {% if user.idoso.osteoporose %}
+                    <div>Osteoporose </div>
+                    {% endif %}
+
+                    {% if user.idoso.osteoporose %}
+                    <div>Depressao </div>
+                    {% endif %}
+                </div>
+            </div>
+        </main>
+    </body>
+    {% endblock %}

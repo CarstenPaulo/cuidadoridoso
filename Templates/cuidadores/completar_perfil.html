@@ -1,0 +1,199 @@
+<!-- cuidadores/templates/cuidadores/completar_perfil.html -->
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+<style>
+    .form-check {
+        display: flex;
+        align-items: center;
+        gap: 1px;
+        /* espaço entre o checkbox e o texto */
+    }
+
+    .form-check input[type="checkbox"] {
+        margin: 0;
+    }
+</style>
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Card principal -->
+            <div class="card shadow-lg rounded" style="background-color: #f8f9fa; border-radius: 15px;">
+                <div class="card-header text-center bg-primary text-white"
+                    style="border-top-left-radius: 15px; border-top-right-radius: 15px;">
+                    <h3>Completar Perfil do Cuidador</h3>
+                    <p class="mb-0">Preencha todos os campos para que sua conta seja avaliada pela equipe.</p>
+                </div>
+                <div class="card-body p-4">
+
+                    {% if messages %}
+                    {% for message in messages %}
+                    <div class="alert alert-info alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    {% endfor %}
+                    {% endif %}
+
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <!-- Dados pessoais -->
+                        <h5 class="mb-3 font-weight-bold bg-warning w-40 ">Dados Pessoais</h5>
+                        <div class="row">
+                            <div class="col-md-5 "> {{ form.nome_completo|as_crispy_field }}</div>
+                            <div class="col-md-4 ">{{ form.sexo |as_crispy_field }}</div>
+                            <div class="col-md-3 ">{{ form.idade |as_crispy_field }}</div>
+
+                            <div class="col-md-4 ">{{ form.cpf |as_crispy_field }}</div>
+                            <div class="col-md-4 ">{{ form.profissao |as_crispy_field }}</div>
+                            <div class="col-md-4 ">{{ form.telefone |as_crispy_field }}</div>
+
+                            <div class="col-md-6 ">{{ form.endereco |as_crispy_field }}</div>
+                            <div class="col-md-2 ">{{ form.numero |as_crispy_field }}</div>
+                            <div class="col-md-4 ">{{ form.bairro |as_crispy_field }}</div>
+
+
+                            <div class="col-md-6 ">{{ form.cidade |as_crispy_field }}</div>
+                            <div class="col-md-3 ">{{ form.estado |as_crispy_field }}</div>
+                            <div class="col-md-3 ">{{ form.cep |as_crispy_field }}</div>
+                            <div class="col-md-12">{{ form.email |as_crispy_field }}</div>
+
+                        </div>
+
+
+
+                        <h5 class="mt-3 font-weight-bold bg-warning w-40 ">Contato Emergêncial</h5>
+                        <div class="row mt-3">
+                            <div class="col-md-6 ">{{ form.nome_emergencia_1 |as_crispy_field }}</div>
+                            <div class="col-md-6 ">{{ form.contato_emergencia_1 |as_crispy_field }}</div>
+                            <div class="col-md-6 ">{{ form.nome_emergencia_2 |as_crispy_field }}</div>
+                            <div class="col-md-6 ">{{ form.contato_emergencia_2 |as_crispy_field }}</div>
+
+                        </div>
+
+
+                        <!-- Experiência e Certificações -->
+                        <h5 class="mb-3 mt-3  font-weight-bold bg-warning w-60">Experiência Profissional</h5>
+                        <div class="mb-3">{{ form.anos_experiencia|as_crispy_field }}</div>
+                        <div class="mb-3">{{ form.experiencia | as_crispy_field }}</div>
+
+                        <div class="mb-3">{{ form.nome_curso_1 | as_crispy_field}}</div>
+                        <div class="mb-3">{{ form.foto_certificado_1 | as_crispy_field }}</div>
+                        <br>
+                        <div class="mb-3">{{ form.nome_curso_2 | as_crispy_field }}</div>
+                        <div class="mb-3">{{ form.foto_certificado_2 | as_crispy_field}}</div>
+
+
+
+
+                        <!-- Disponibilidade -->
+                        <h5 class="mb-3 mt-4  font-weight-bold">Disponibilidade</h5>
+                        <!-- Horários -->
+                        <div class="row mb-3 text-left ml-4">
+                            <div class="col-md-3 form-check">
+                                {{ form.segunda }}{{ form.segunda.label_tag }}
+                            </div>
+                            <div class="col-md-3 form-check">
+                                {{ form.terca }} {{ form.terca.label_tag }}
+                            </div>
+                            <div class="col-md-3 form-check">
+                                {{ form.quarta }} {{ form.quarta.label_tag }}
+                            </div>
+                            <div class="col-md-3 form-check">
+                                {{ form.quinta }} {{ form.quinta.label_tag }}
+
+                            </div>
+                            <div class="col-md-3 form-check">
+                                {{ form.sexta }} {{ form.sexta.label_tag }}
+
+                            </div>
+                            <div class="col-md-3 form-check">
+                                {{ form.sabado }} {{ form.sabado.label_tag }}
+                            </div>
+                            <div class="col-md-3 form-check">
+                                {{ form.domingo }} {{ form.domingo.label_tag }}
+                            </div>
+                            <small class="mt-3 col-md-3" style="margin-left: -15px;">
+                                {{ form.valor_por_hora | as_crispy_field }}
+                                <small> Exemplo: 20.00</small>
+                            </small>
+                        </div>
+
+                        <!-- Especialidades -->
+                        <h5 class=" font-weight-bold">Especialidades</h5>
+                        <small>Seleciona com quais diagnósticos você tem conhecimento:</small>
+                        <br>
+                        <div class="row mb-3 text-left ml-4">
+                            <div class="col-md-3 form-check">
+                                {{ form.alzheimer }}{{ form.alzheimer.label_tag }}
+                            </div>
+                            <div class="col-md-3 form-check">
+                                {{ form.diabetes }} {{ form.diabetes.label_tag }}
+                            </div>
+                            <div class="col-md-3 form-check">
+                                {{ form.dificuldade_locomocao }} {{ form.dificuldade_locomocao.label_tag }}
+                            </div>
+                            <div class="col-md-3 form-check">
+                                {{ form.hipertensao }} {{ form.hipertensao.label_tag }}
+                            </div>
+                            <div class="col-md-3 form-check">
+                                {{ form.parkinson }} {{ form.parkinson.label_tag }}
+                            </div>
+                            <div class="col-md-3 form-check">
+                                {{ form.doenca_cardiaca }} {{ form.doenca_cardiaca.label_tag }}
+                            </div>
+                            <div class="col-md-3 form-check">
+                                {{ form.incontinencia_urinaria }} {{ form.incontinencia_urinaria.label_tag }}
+                            </div>
+                            <div class="col-md-3 form-check">
+                                {{ form.osteoporose }} {{ form.osteoporose.label_tag }}
+                            </div>
+                            <div class="col-md-3 form-check">
+                                {{ form.depressao }} {{ form.depressao.label_tag }}
+                            </div>
+                        </div>
+
+                        <!-- Upload de arquivos -->
+                        <h5 class="mb-3 mt-4  font-weight-bold">Documentos</h5>
+                        <div class="mb-3">{{ form.foto_perfil.label_tag }}{{ form.foto_perfil }}</div>
+                        <br>
+                        <div class="mb-3">{{ form.documento_identidade_frente.label_tag}}{{form.documento_identidade_frente }}</div>
+                        <br>
+                        <div class="mb-3">{{ form.documento_identidade_trás.label_tag }}{{form.documento_identidade_trás}}</div>
+                        <br>
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-success btn-lg">Enviar Perfil</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $('#cpf').mask('000.000.000-00');
+    });
+</script>
+
+<script>
+    $(document).ready(function () {
+        $('#cep').mask('00000-000');
+    });
+</script>
+
+
+<script>
+    $(document).ready(function () {
+        $('#fone, #contato_emergencia_1, #contato_emergencia_2').mask('(00) 00000-0000');
+    });
+</script>
+
+
+
+{% endblock %}

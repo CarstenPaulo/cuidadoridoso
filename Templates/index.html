@@ -1,0 +1,371 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+<style>
+    .hero-bg {
+        background-image: url('static/img/cuidadoresBanner.jpg');
+        /* ajuste o caminho se necessário */
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    body {
+        box-sizing: border-box;
+    }
+
+    .card-hover {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .card-hover:hover {
+        transform: translateY(-8px);
+    }
+
+    .gradient-border {
+        background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        padding: 3px;
+        border-radius: 50%;
+    }
+
+    .pulse-dot {
+        animation: pulse-dot 2s infinite;
+    }
+
+    @keyframes pulse-dot {
+
+        0%,
+        100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.5;
+        }
+    }
+</style>
+
+<body>
+    {% include "_navbar.html" %}
+    <!-- Hero Section -->
+    <section id="inicio"
+        class="relative h-70 md:h-[37rem] bg-cover bg-center flex items-center justify-center text-white p-4"
+        style="background-image: url('/static/img/cuidadoresBanner.jpg');">
+
+        <!-- Overlay escuro para contraste -->
+        <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+            <h2 class="text-4xl md:text-6xl font-extrabold mb-6 drop-shadow-lg">
+                Cuidado com Amor e Dedicação
+            </h2>
+            <p class="text-lg md:text-xl mb-10 max-w-3xl mx-auto drop-shadow-md leading-relaxed">
+                Conectamos famílias a cuidadores qualificados para proporcionar o melhor cuidado aos seus entes queridos
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                <a href="{% url 'contas:cadastrar' %}" class="href">
+                    <button
+                        class="bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-400 text-white px-10 py-3 rounded-lg font-semibold transition transform hover:scale-105">
+                        Cadastrar Idoso
+                    </button>
+                </a>
+                <a href="{% url 'contas:cadastrar' %}" class="href">
+                    <button
+                        class="bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-4 focus:ring-green-400 text-white px-10 py-3 rounded-lg font-semibold transition transform hover:scale-105">
+                        Quero Ser Cuidador
+                    </button>
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+
+    <body class="bg-gray-50 min-h-full">
+        <!-- Cuidadores Section -->
+        <section id="cuidadores" class="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+            <div class="container mx-auto px-6 max-w-7xl">
+                <!-- Enhanced Header -->
+                <div class="text-center mb-16">
+                    <h3 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
+                        Nossos <span class="text-blue-600">Cuidadores</span>
+                    </h3>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                        Profissionais qualificados, verificados e dedicados ao cuidado com excelência
+                    </p>
+                    <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto mt-6 rounded-full"></div>
+                </div>
+
+                <!-- Professional Grid Layout -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+                    {% for cuidador in cuidadores_verificados %}
+                    <!-- Caregiver Card 1 -->
+                    <div
+                        class="group bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl card-hover border border-gray-100 hover:border-blue-200">
+                        <!-- Professional Photo -->
+                        <div class="relative mb-6">
+                            <div class="gradient-border w-32 h-32 mx-auto">
+                                <div class="w-full h-full rounded-full overflow-hidden bg-white">
+                                    <div class="w-full h-full">
+                                        <img src="{{ cuidador.foto_perfil.url }}" alt="Foto do Cuidador">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Professional Info -->
+                        <div class="text-center mb-6">
+                            <h4
+                                class="text-2xl font-bold text-gray-800 mb-2 group-hover:text-blue-600 transition-colors text-capitalize">
+                                {{cuidador.nome_completo}}
+                            </h4>
+                            <p class="text-blue-600 font-medium mb-3 bg-blue-50 px-4 py-2 rounded-lg inline-block">
+                                {{cuidador.anos_experiencia}} anos de experiência
+                            </p>
+
+                            <!-- Professional Details -->
+                            <div class="space-y-4 mb-6">
+                                <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
+                                    <svg class="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" fill="none"
+                                        stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                                            d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z">
+                                        </path>
+                                    </svg>
+                                    <div class="ml-1 px-1">
+                                        <p class="font-semibold text-gray-800 text-sm">Especialidades</p>
+                                        <div class="text-left">
+                                            {% if cuidador.alzheimer %}
+                                            <div>Alzheimer</div>
+                                            {% endif %}
+
+                                            {% if cuidador.diabetes %}
+                                            Diabetes
+                                            {% endif %}
+
+                                            {% if cuidador.dificuldade_locomocao %}
+                                            <div>Dificuldade de Locomoção</div>
+                                            {% endif %}
+
+                                            {% if cuidador.hipertensao %}
+                                            <div>Hipertensão</div>
+                                            {% endif %}
+
+                                            {% if cuidador.parkinson %}
+                                            <div>Parkinson</div>
+                                            {% endif %}
+
+                                            {% if cuidador.demencia %}
+                                            <div>Demência</div>
+                                            {% endif %}
+
+                                            {% if cuidador.doenca_cardiaca %}
+                                            <div>Doença Cardíaca</div>
+                                            {% endif %}
+
+                                            {% if cuidador.incontinencia_urinaria %}
+                                            <div>Incontinência Urinária</div>
+                                            {% endif %}
+
+                                            {% if cuidador.osteoporose %}
+                                            <div>Osteoporose</div>
+                                            {% endif %}
+
+                                            {% if cuidador.depressao %}
+                                            <div>Depressão</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+
+
+
+
+
+                                <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg flex-col">
+                                    <!-- Ícone + Título -->
+                                    <div class="flex items-center gap-2">
+                                        <svg class="w-5 h-5 text-green-600 flex-shrink-0" fill="none"
+                                            stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                        <p class="font-semibold text-gray-800 text-sm">Disponibilidade</p>
+                                    </div>
+
+                                    <!-- Dias da semana -->
+                                    <div class="grid grid-cols-4 gap-2 mt-2 text-sm text-gray-700">
+                                        <div>Seg: <span class="font-semibold">{{ cuidador.segunda|yesno:"✔️,❌" }}</span>
+                                        </div>
+                                        <div>Ter: <span class="font-semibold">{{ cuidador.terca|yesno:"✔️,❌" }}</span>
+                                        </div>
+                                        <div>Qua: <span class="font-semibold">{{ cuidador.quarta|yesno:"✔️,❌" }}</span>
+                                        </div>
+                                        <div>Qui: <span class="font-semibold">{{ cuidador.quinta|yesno:"✔️,❌" }}</span>
+                                        </div>
+                                        <div>Sex: <span class="font-semibold">{{ cuidador.sexta|yesno:"✔️,❌" }}</span>
+                                        </div>
+                                        <div>Sáb: <span class="font-semibold">{{ cuidador.sabado|yesno:"✔️,❌" }}</span>
+                                        </div>
+                                        <div>Dom: <span class="font-semibold">{{ cuidador.domingo|yesno:"✔️,❌" }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
+                                    <svg class="w-5 h-5 text-purple-600 mt-0.5 flex-shrink-0" fill="none"
+                                        stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                                            d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                                        </path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                                            d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                    <div class="ml-4 px-1">
+                                        <p class="font-semibold text-gray-800 text-sm ">Ba de Atendimento </p>
+                                        <p class="text-gray-600 text-sm">
+                                            {{todosCuidadores.bairro }}
+                                        </p>
+                                    </div>
+                                </div> -->
+                            </div>
+
+                            <!-- Enhanced CTA Buttons -->
+                            <div class="flex flex-col gap-3">
+                                <a href="{% url 'website:perfil_cuidadores' cuidador.id %}" class="href">
+                                    <button
+                                        class="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white py-3 px-6 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+                                        <span class="flex items-center justify-center gap-2">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z">
+                                                </path>
+                                            </svg>
+                                            Ver Perfil Completo
+                                        </span>
+                                    </button>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+        </section>
+
+
+        <!-- Tabs Section -->
+        <section class="py-16 bg-gray-100">
+            <div class="container mx-auto px-6">
+                <div class="flex justify-center mb-8">
+                    <div class="bg-white rounded-lg p-1 shadow-lg">
+                        <button onclick="showTab('sobre')"
+                            class="tab-button active px-6 py-3 rounded-lg font-semibold transition">
+                            Sobre a Empresa
+                        </button>
+                        <button onclick="showTab('parcerias')"
+                            class="tab-button px-6 py-3 rounded-lg font-semibold transition">
+                            Parcerias
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sobre Tab -->
+                <div id="sobre-content" class="tab-content active">
+                    <div class="max-w-4xl mx-auto bg-white rounded-lg p-8 shadow-lg">
+                        <h3 class="text-3xl font-bold text-center text-gray-800 mb-6">Sobre a CuidarBem</h3>
+                        <div class="grid md:grid-cols-2 gap-8 items-center">
+                            <div>
+                                <p class="text-gray-600 mb-4">
+                                    A CuidarBem nasceu da necessidade de conectar famílias que precisam de cuidadores
+                                    qualificados
+                                    com profissionais dedicados ao cuidado de idosos em nossa região.
+                                </p>
+                                <p class="text-gray-600 mb-4">
+                                    Com mais de 5 anos de experiência, já conectamos centenas de famílias a cuidadores
+                                    especializados, proporcionando tranquilidade e qualidade de vida.
+                                </p>
+                                <div class="space-y-2">
+                                    <div class="flex items-center">
+                                        <span class="text-green-600 mr-2">✓</span>
+                                        <span>Cuidadores verificados e qualificados</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <span class="text-green-600 mr-2">✓</span>
+                                        <span>Atendimento 24/7</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <span class="text-green-600 mr-2">✓</span>
+                                        <span>Cobertura em toda a região</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-64 h-48 bg-blue-100 rounded-lg mx-auto flex items-center justify-center">
+                                    <span class="text-6xl">🏥</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Parcerias Tab -->
+                <div id="parcerias-content" class="tab-content">
+                    <div class="max-w-4xl mx-auto bg-white rounded-lg p-8 shadow-lg">
+                        <h3 class="text-3xl font-bold text-center text-gray-800 mb-6">Nossas Parcerias</h3>
+                        <p class="text-center text-gray-600 mb-8">
+                            Trabalhamos em parceria com as melhores instituições da região para garantir
+                            o melhor cuidado aos nossos clientes.
+                        </p>
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="text-center p-6 bg-gray-50 rounded-lg">
+                                <div
+                                    class="w-16 h-16 bg-red-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                    <span class="text-2xl">🏥</span>
+                                </div>
+                                <h4 class="font-semibold mb-2">Hospital Regional</h4>
+                                <p class="text-sm text-gray-600">Parceria para emergências médicas e consultas
+                                    especializadas</p>
+                            </div>
+                            <div class="text-center p-6 bg-gray-50 rounded-lg">
+                                <div
+                                    class="w-16 h-16 bg-blue-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                    <span class="text-2xl">💊</span>
+                                </div>
+                                <h4 class="font-semibold mb-2">Farmácia Central</h4>
+                                <p class="text-sm text-gray-600">Desconto especial em medicamentos para nossos clientes
+                                </p>
+                            </div>
+                            <div class="text-center p-6 bg-gray-50 rounded-lg">
+                                <div
+                                    class="w-16 h-16 bg-green-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                    <span class="text-2xl">🚑</span>
+                                </div>
+                                <h4 class="font-semibold mb-2">Ambulância 24h</h4>
+                                <p class="text-sm text-gray-600">Serviço de transporte médico disponível a qualquer hora
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <script>
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        </script>
+    </body>
+    {% include "_footer.html" %}
+    {% endblock %}

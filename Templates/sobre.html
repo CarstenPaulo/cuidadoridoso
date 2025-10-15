@@ -1,0 +1,251 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+{% include "_navbar.html" %}
+
+<body class="bg-gray-50">
+
+   <!-- Hero Section -->
+    <section id="inicio"
+        class="relative h-30 md:h-[17rem] bg-cover bg-center flex items-center justify-center text-white "
+        style="background-image: url('/static/img/cuidadoresBanner.jpg');">
+
+        <!-- Overlay escuro para contraste -->
+        <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+            <h2 class="text-4xl md:text-6xl font-extrabold mb-6 drop-shadow-lg">
+                SOBRE
+            </h2>
+        </div>
+    </section>
+    <!-- Serviços -->
+    <section id="servicos" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h3 class="text-4xl font-bold text-gray-800 mb-4">Nossos Serviços</h3>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Oferecemos uma gama completa de serviços de cuidado
+                    domiciliar para atender às necessidades específicas de cada idoso.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-lg p-8 card-hover">
+                    <div class="text-blue-600 text-4xl mb-4">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4">Cuidado Domiciliar</h4>
+                    <p class="text-gray-600 mb-4">Assistência completa no conforto do lar, incluindo higiene pessoal,
+                        alimentação e companhia.</p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Higiene e cuidados pessoais</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Preparo de refeições</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Companhia e atividades</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-8 card-hover">
+                    <div class="text-green-600 text-4xl mb-4">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4">Cuidados Médicos</h4>
+                    <p class="text-gray-600 mb-4">Acompanhamento médico especializado e administração de medicamentos.
+                    </p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Administração de medicamentos</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Acompanhamento médico</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Monitoramento de sinais vitais</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-8 card-hover">
+                    <div class="text-purple-600 text-4xl mb-4">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4">Plantão 24h</h4>
+                    <p class="text-gray-600 mb-4">Cuidado contínuo com profissionais disponíveis 24 horas por dia.</p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Cuidado noturno</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Emergências médicas</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Suporte familiar</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cuidadores -->
+    <section id="cuidadores" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h3 class="text-4xl font-bold text-gray-800 mb-4">Nossos Cuidadores</h3>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Profissionais qualificados, certificados e com
+                    experiência comprovada no cuidado de idosos.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div
+                        class="w-32 h-32 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-user-nurse text-white text-4xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">Maria Silva</h4>
+                    <p class="text-gray-600 mb-2">Técnica em Enfermagem</p>
+                    <p class="text-sm text-gray-500">15 anos de experiência em cuidados geriátricos</p>
+                    <div class="flex justify-center mt-3">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <div
+                        class="w-32 h-32 bg-gradient-to-r from-green-400 to-blue-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-user-md text-white text-4xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">João Santos</h4>
+                    <p class="text-gray-600 mb-2">Cuidador Especializado</p>
+                    <p class="text-sm text-gray-500">10 anos dedicados ao cuidado de idosos</p>
+                    <div class="flex justify-center mt-3">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <div
+                        class="w-32 h-32 bg-gradient-to-r from-purple-400 to-pink-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-heart text-white text-4xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">Ana Costa</h4>
+                    <p class="text-gray-600 mb-2">Cuidadora Domiciliar</p>
+                    <p class="text-sm text-gray-500">8 anos de experiência em cuidados especiais</p>
+                    <div class="flex justify-center mt-3">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Processo -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h3 class="text-4xl font-bold text-gray-800 mb-4">Como Funciona</h3>
+                <p class="text-xl text-gray-600">Processo simples e seguro para encontrar o cuidador ideal</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div
+                        class="w-16 h-16 bg-blue-600 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+                        1</div>
+                    <h4 class="text-xl font-bold mb-2">Avaliação</h4>
+                    <p class="text-gray-600">Avaliamos as necessidades específicas do idoso</p>
+                </div>
+                <div class="text-center">
+                    <div
+                        class="w-16 h-16 bg-green-600 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+                        2</div>
+                    <h4 class="text-xl font-bold mb-2">Seleção</h4>
+                    <p class="text-gray-600">Selecionamos cuidadores qualificados para o perfil</p>
+                </div>
+                <div class="text-center">
+                    <div
+                        class="w-16 h-16 bg-purple-600 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+                        3</div>
+                    <h4 class="text-xl font-bold mb-2">Apresentação</h4>
+                    <p class="text-gray-600">Apresentamos os candidatos para a família</p>
+                </div>
+                <div class="text-center">
+                    <div
+                        class="w-16 h-16 bg-orange-600 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+                        4</div>
+                    <h4 class="text-xl font-bold mb-2">Acompanhamento</h4>
+                    <p class="text-gray-600">Monitoramos a qualidade do cuidado prestado</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h3 class="text-4xl font-bold text-gray-800 mb-4">Entre em Contato</h3>
+                <p class="text-xl text-gray-600">Estamos aqui para ajudar você a encontrar o melhor cuidado</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h4 class="text-2xl font-bold mb-6">Fale Conosco</h4>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-phone text-blue-600 text-xl mr-4"></i>
+                            <span class="text-lg">(11) 9999-9999</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope text-blue-600 text-xl mr-4"></i>
+                            <span class="text-lg">contato@cuidamunicipio.com.br</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-blue-600 text-xl mr-4"></i>
+                            <span class="text-lg">Rua das Flores, 123 - Centro</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-clock text-blue-600 text-xl mr-4"></i>
+                            <span class="text-lg">Segunda a Sexta: 8h às 18h</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <form class="space-y-4" onsubmit="handleSubmit(event)">
+                        <div>
+                            <input type="text" placeholder="Seu nome"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                required>
+                        </div>
+                        <div>
+                            <input type="email" placeholder="Seu e-mail"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                required>
+                        </div>
+                        <div>
+                            <input type="tel" placeholder="Seu telefone"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                required>
+                        </div>
+                        <div>
+                            <textarea placeholder="Sua mensagem" rows="4"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                required></textarea>
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-paper-plane mr-2"></i>Enviar Mensagem
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+{% include "_footer.html" %}
+{% endblock %}
